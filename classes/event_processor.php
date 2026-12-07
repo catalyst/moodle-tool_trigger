@@ -488,8 +488,7 @@ class event_processor {
                            AND runid = :run
                            AND number = :number
                            AND id > :previd
-                      ORDER BY id ASC
-                         LIMIT 1";
+                      ORDER BY id ASC";
 
         // If original ID is supplied, we should get next step on from the original id.
         // This is used when chaining historical runs.
@@ -499,7 +498,9 @@ class event_processor {
             'number' => $step->number + 1,
             'previd' => $step->id,
         ];
-        $nextstep = $DB->get_record_sql($nextstepsql, $params);
+        // Getting records with a count of 1 is a DB-agnostic way of doing LIMIT 1.
+        $nextsteps = $DB->get_records_sql($nextstepsql, $params, 0, 1);
+        $nextstep = reset($nextsteps);
 
         // If no nextstep is found, return false.
         if (!$nextstep) {
@@ -532,14 +533,14 @@ class event_processor {
                    AND runid = :run
                    AND name = :stepname
                    AND id > :previd
-              ORDER BY id DESC
-                 LIMIT 1";
-        $newstep = $DB->get_record_sql($newstepsql, [
+              ORDER BY id DESC";
+        $newsteps = $DB->get_records_sql($newstepsql, [
             'workflow' => $nextstep->workflowid,
             'run' => $runid,
             'stepname' => $nextstep->name,
             'previd' => $previd,
-        ]);
+        ], 0, 1);
+        $newstep = reset($newsteps);
 
         // Return the ID just executed for use in moving through the historic chain.
         return [$nextstep->id, $newstep->id];
@@ -563,13 +564,13 @@ class event_processor {
                          WHERE workflowid = :workflow
                            AND runid = :run
                            AND number = :number
-                      ORDER BY id DESC
-                         LIMIT 1";
-        $nextstep = $DB->get_record_sql($nextstepsql, [
+                      ORDER BY id DESC";
+        $nextsteps = $DB->get_records_sql($nextstepsql, [
             'workflow' => $step->workflowid,
             'run' => $step->runid,
             'number' => $step->number + 1,
-        ]);
+        ], 0, 1);
+        $nextstep = reset($nextsteps);
 
         // If no nextstep is found, jump out.
         if (!$nextstep) {
@@ -586,13 +587,14 @@ class event_processor {
                  WHERE workflowid = :workflow
                    AND runid = :run
                    AND name = :stepname
-              ORDER BY id DESC
-                 LIMIT 1";
-        $newstepid = $DB->get_field_sql($newstepsql, [
+              ORDER BY id DESC";
+        $newsteps = $DB->get_records_sql($newstepsql, [
             'workflow' => $nextstep->workflowid,
             'run' => $nextstep->runid,
             'stepname' => $nextstep->name,
-        ]);
+        ], 0, 1);
+        $newstep = reset($newsteps);
+        $newstepid = $newstep ? $newstep->id : false;
         return $newstepid;
     }
 
@@ -623,13 +625,13 @@ class event_processor {
                  WHERE workflowid = :workflow
                    AND runid = :run
                    AND name = :stepname
-              ORDER BY id DESC
-                 LIMIT 1";
-        $newstep = $DB->get_record_sql($newstepsql, [
+              ORDER BY id DESC";
+        $newsteps = $DB->get_records_sql($newstepsql, [
             'workflow' => $step->workflowid,
             'run' => $newrunid,
             'stepname' => $step->name,
-        ]);
+        ], 0, 1);
+        $newstep = reset($newsteps);
 
         // Now execute the next step in the historic chain.
         $idarr = self::execute_next_step_historic($step->id, $step->runid, $newstep->id, $newrunid);
@@ -664,13 +666,13 @@ class event_processor {
                  WHERE workflowid = :workflow
                    AND runid = :run
                    AND name = :stepname
-              ORDER BY id DESC
-                 LIMIT 1";
-        $newstep = $DB->get_record_sql($newstepsql, [
+              ORDER BY id DESC";
+        $newsteps = $DB->get_records_sql($newstepsql, [
             'workflow' => $step->workflowid,
             'run' => $step->runid,
             'stepname' => $step->name,
-        ]);
+        ], 0, 1);
+        $newstep = reset($newsteps);
 
         // Now execute the next step, based on the step we just created.
         $id = self::execute_next_step_current($newstep->id);
@@ -697,9 +699,10 @@ class event_processor {
         $sql = "SELECT id
                   FROM {tool_trigger_run_hist}
                  WHERE runid = :runid
-              ORDER BY id ASC
-                 LIMIT 1";
-        $firststepid = $DB->get_field_sql($sql, ['runid' => $runid]);
+              ORDER BY id ASC";
+        $firststeps = $DB->get_records_sql($sql, ['runid' => $runid], 0, 1);
+        $firststep = reset($firststeps);
+        $firststepid = $firststep ? $firststep->id : false;
 
         // Manually add a Workflow trigger record.
         $eventdata = json_decode($runrecord->event);
@@ -709,9 +712,10 @@ class event_processor {
         $newrunidsql = "SELECT id
                           FROM {tool_trigger_workflow_hist}
                          WHERE workflowid = :workflowid
-                      ORDER BY id DESC
-                         LIMIT 1";
-        $newrunid = $DB->get_field_sql($newrunidsql, ['workflowid' => $runrecord->workflowid]);
+                      ORDER BY id DESC";
+        $newrunids = $DB->get_records_sql($newrunidsql, ['workflowid' => $runrecord->workflowid], 0, 1);
+        $newrun = reset($newrunids);
+        $newrunid = $newrun ? $newrun->id : false;
 
         // Finally, kick off the rerun.
         self::execute_step_and_continue_historic($firststepid, true, $newrunid);
