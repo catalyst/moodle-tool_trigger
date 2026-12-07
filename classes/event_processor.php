@@ -534,6 +534,7 @@ class event_processor {
                    AND name = :stepname
                    AND id > :previd
               ORDER BY id DESC";
+        // Getting records with a count of 1 is a DB-agnostic way of doing LIMIT 1.
         $newsteps = $DB->get_records_sql($newstepsql, [
             'workflow' => $nextstep->workflowid,
             'run' => $runid,
@@ -565,6 +566,7 @@ class event_processor {
                            AND runid = :run
                            AND number = :number
                       ORDER BY id DESC";
+        // Getting records with a count of 1 is a DB-agnostic way of doing LIMIT 1.
         $nextsteps = $DB->get_records_sql($nextstepsql, [
             'workflow' => $step->workflowid,
             'run' => $step->runid,
@@ -588,6 +590,7 @@ class event_processor {
                    AND runid = :run
                    AND name = :stepname
               ORDER BY id DESC";
+        // Getting records with a count of 1 is a DB-agnostic way of doing LIMIT 1.
         $newsteps = $DB->get_records_sql($newstepsql, [
             'workflow' => $nextstep->workflowid,
             'run' => $nextstep->runid,
@@ -626,6 +629,7 @@ class event_processor {
                    AND runid = :run
                    AND name = :stepname
               ORDER BY id DESC";
+        // Getting records with a count of 1 is a DB-agnostic way of doing LIMIT 1.
         $newsteps = $DB->get_records_sql($newstepsql, [
             'workflow' => $step->workflowid,
             'run' => $newrunid,
@@ -667,6 +671,7 @@ class event_processor {
                    AND runid = :run
                    AND name = :stepname
               ORDER BY id DESC";
+        // Getting records with a count of 1 is a DB-agnostic way of doing LIMIT 1.
         $newsteps = $DB->get_records_sql($newstepsql, [
             'workflow' => $step->workflowid,
             'run' => $step->runid,
@@ -700,6 +705,7 @@ class event_processor {
                   FROM {tool_trigger_run_hist}
                  WHERE runid = :runid
               ORDER BY id ASC";
+        // Getting records with a count of 1 is a DB-agnostic way of doing LIMIT 1.
         $firststeps = $DB->get_records_sql($sql, ['runid' => $runid], 0, 1);
         $firststep = reset($firststeps);
         $firststepid = $firststep ? $firststep->id : false;
@@ -713,6 +719,7 @@ class event_processor {
                           FROM {tool_trigger_workflow_hist}
                          WHERE workflowid = :workflowid
                       ORDER BY id DESC";
+        // Getting records with a count of 1 is a DB-agnostic way of doing LIMIT 1.
         $newrunids = $DB->get_records_sql($newrunidsql, ['workflowid' => $runrecord->workflowid], 0, 1);
         $newrun = reset($newrunids);
         $newrunid = $newrun ? $newrun->id : false;
