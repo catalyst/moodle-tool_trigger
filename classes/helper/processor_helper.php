@@ -37,10 +37,8 @@ trait processor_helper {
         }
         $extra = ['origin' => $data->origin, 'ip' => $data->ip, 'realuserid' => $data->realuserid];
         $data = (array)$data;
-        $data['other'] = unserialize($data['other']);
-        if ($data['other'] === false) {
-            $data['other'] = [];
-        }
+        // Preserve null and allow nested stdClass values in historical event data.
+        $data['other'] = $data['other'] === 'N;' ? null : (array) unserialize_object($data['other']);
 
         // Insert eventid into other data.
         if (isset($data['id'])) {

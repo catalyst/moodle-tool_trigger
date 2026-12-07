@@ -81,15 +81,18 @@ class learn_process {
      * @return array $typearray
      */
     private function convert_record_type($record, $isother) {
-        foreach ($record as $key => $value) {  // Iterate through record fields.
-            if ($key == 'other') {  // Treat the 'other' field as special.
-                $other = unserialize($value);  // Convert back to PHP array.
+        // Iterate through record fields.
+        foreach ($record as $key => $value) {
+            if ($key == 'other') {
+                // Decode the serialized fields, which can include nested stdClass values.
+                $other = (array) unserialize_object($value);
                 if ($other) {
-                    // Call this function recursively to process fileds contained in other.
+                    // Call this function recursively to process fields contained in other.
                     $this->convert_record_type($other, true);
                 }
             } else {
-                if ($isother) { // If this key was a child of 'other' give it a prefix.
+                if ($isother) {
+                    // If this key was a child of 'other' give it a prefix.
                     $otherkey = 'other_' . $key;
                     $this->typearray[$otherkey] = gettype($value);  // Update result array with result.
                 } else {
@@ -161,11 +164,13 @@ class learn_process {
             // Check for existing record in DB.
             $exists = $DB->get_record('tool_trigger_event_fields', ['eventname' => $learntevent], '*', IGNORE_MISSING);
 
-            if ($exists) {  // If record exists update.
+            if ($exists) {
+                // Update the existing record.
                 $record->id = $exists->id;
                 $record = $this->merge_json_fields($record, $exists);  // Merge records before update.
                 $DB->update_record('tool_trigger_event_fields', $record);
-            } else {  // If not insert.
+            } else {
+                // Insert a new record.
                 $DB->insert_record('tool_trigger_event_fields', $record);
             }
 

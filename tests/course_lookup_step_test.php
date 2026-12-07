@@ -155,6 +155,9 @@ final class course_lookup_step_test extends \advanced_testcase {
      * Test for exception if course id entered directly.
      *
      * @dataProvider hardcoded_course_id_data_provider
+     * @param int|string|null $courseid Course ID to look up.
+     * @param bool $status Expected execution status.
+     * @param bool $exception Whether an exception is expected.
      */
     public function test_execute_course_id($courseid, $status, $exception): void {
         $step = new \tool_trigger\steps\lookups\course_lookup_step(

@@ -83,7 +83,10 @@ class assign_cohort_action_step extends base_action_step {
 
     /**
      * {@inheritDoc}
-     * @see \tool_trigger\steps\base\base_step::add_extra_form_fields()
+     * @see \tool_trigger\steps\base\base_step::form_definition_extra()
+     * @param \moodleform $form The workflow step form.
+     * @param \MoodleQuickForm $mform The form element container.
+     * @param mixed $customdata Additional form data.
      */
     public function form_definition_extra($form, $mform, $customdata) {
         $mform->addElement('text', 'useridfield', get_string('step_lookup_user_useridfield', 'tool_trigger'));

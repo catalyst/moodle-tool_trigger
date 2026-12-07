@@ -134,9 +134,7 @@ final class event_processor_test extends \tool_trigger_testcase {
         $method = new \ReflectionMethod('tool_trigger\event_processor', 'prepare_event');
         $method->setAccessible(true); // Allow accessing of private method.
         $proxy = $method->invoke(new \tool_trigger\event_processor(), $event); // Get result of invoked method.
-        $expected = unserialize($proxy['other']);
-
-        $this->assertEquals($this->eventarr['other'], $expected);
+        $this->assertSame(serialize($this->eventarr['other']), $proxy['other']);
     }
 
     /**

@@ -82,6 +82,7 @@ class process_workflows extends \core\task\scheduled_task {
 
     /** Create queue of workflows that need processing.
      *
+     * @param int $now Current Unix timestamp.
      * @throws \coding_exception
      * @throws \dml_exception
      */

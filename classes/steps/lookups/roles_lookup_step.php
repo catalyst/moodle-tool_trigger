@@ -59,6 +59,10 @@ class roles_lookup_step extends base_lookup_step {
     /**
      * {@inheritDoc}
      * @see \tool_trigger\steps\base\base_step::execute()
+     * @param \stdClass $step Workflow step record.
+     * @param \stdClass $trigger Workflow queue record.
+     * @param \core\event\base $event Event that triggered the workflow.
+     * @param array $stepresults Results from earlier steps.
      */
     public function execute($step, $trigger, $event, $stepresults) {
         global $DB;
@@ -86,6 +90,9 @@ class roles_lookup_step extends base_lookup_step {
     /**
      * {@inheritDoc}
      * @see \tool_trigger\steps\base\base_step::form_definition_extra()
+     * @param \moodleform $form The workflow step form.
+     * @param \MoodleQuickForm $mform The form element container.
+     * @param mixed $customdata Additional form data.
      */
     public function form_definition_extra($form, $mform, $customdata) {
         $mform->addElement('text', 'useridfield', get_string('step_lookup_user_useridfield', 'tool_trigger'));

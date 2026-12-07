@@ -95,12 +95,14 @@ class event_processor {
     public function write(\core\event\base $event) {
         $entry = $this->prepare_event($event);
 
-        if (!$this->is_event_ignored($event)) { // If is not an ignore event then process.
+        if (!$this->is_event_ignored($event)) {
+            // Process events that are not ignored.
             $entry['id'] = $this->insert_event_entry($entry);
             $this->process_realtime_workflows($entry);
         }
 
-        if ($this->islearning) { // If in learning mode then store event details.
+        if ($this->islearning) {
+            // Store event details in learning mode.
             $this->insert_learn_event_entry($entry);
         }
 
@@ -360,6 +362,7 @@ class event_processor {
      *
      * @param int|null $laststep the last step completed sucessfully or null if no previous step.
      * @param int $runid the id of the run.
+     * @param bool $error Whether to record an error instead of a failure.
      * @return void
      */
     public static function record_failed_step($laststep, $runid, $error = false) {
@@ -421,7 +424,7 @@ class event_processor {
      * This is used when chaining calls of this from other functions to build
      * a new run chain.
      *
-     * @param int the stepid to trigger a new run of with new config.
+     * @param int $stepid The step to rerun using the current configuration.
      * @param int $newprevid
      * @return void
      */
@@ -464,6 +467,7 @@ class event_processor {
      * If newrunid is supplied, this will update the runid to the new supplied value.
      *
      * @param int $stepid
+     * @param int $origrun The original run ID, or 0 to use the historic step's run ID.
      * @param int $newprevid The new previd to update the step to.
      * @param int $newrunid A new run id to log
      * @return array|null An array of the step that was just executed, and the resulting id.
@@ -544,7 +548,7 @@ class event_processor {
     /**
      * This function takes a step, and executes the next step in the chain, using current config.
      *
-     * @param integer $stepid the step id to rerun
+     * @param int $stepid the step id to rerun
      * @return integer the ID of the executed step.
      */
     public static function execute_next_step_current(int $stepid) {
@@ -600,7 +604,7 @@ class event_processor {
      * If $newrunid is supplied, all steps will have their runid set to the newrunid.
      *
      * @param int $stepid the step to execute from.
-     * @param boolean $completerun Whether to run until run completion.
+     * @param bool $completerun Whether to run until run completion.
      * @param int $newrunid The runid to move executed steps onto.
      * @return void
      */
@@ -645,7 +649,7 @@ class event_processor {
      * steps until the end of the workflow.
      *
      * @param int $stepid
-     * @param boolean $completerun
+     * @param bool $completerun
      * @return void
      */
     public static function execute_step_and_continue_current(int $stepid, bool $completerun = false) {

@@ -49,6 +49,7 @@ class tool_trigger_external extends external_api {
     /**
      * Returns all steps matching provided type.
      *
+     * @param string $steptype The type of step to retrieve.
      */
     public static function step_by_type($steptype) {
         global $USER;
@@ -117,7 +118,7 @@ class tool_trigger_external extends external_api {
     /**
      * Validate the form.
      *
-     * @param string stepclass The step class being validated
+     * @param string $stepclass The step class being validated
      * @param string $jsonformdata The data from the form, encoded as a json array.
      * @return int new group id.
      */
@@ -179,7 +180,6 @@ class tool_trigger_external extends external_api {
     /**
      * Validate the form.
      *
-     * @param string stepclass The step class being validated
      * @param string $jsonformdata The data from the form, encoded as a json array.
      * @return int new group id.
      */
@@ -211,7 +211,8 @@ class tool_trigger_external extends external_api {
             // Generate a warning.
             $returnmsg->message = $mform->get_errors();
             $returnmsg->errorcode = 'errorimportworkflow';
-        } else {  // Form is valid process.
+        } else {
+            // Process the valid form.
             // Use submitted JSON file to create a new workflow.
             $filecontent = $mform->get_file_content('userfile');
             $workflowobj = \tool_trigger\workflow_process::import_prep($filecontent);
@@ -219,14 +220,15 @@ class tool_trigger_external extends external_api {
             $workflowprocess = new \tool_trigger\workflow_process($workflowobj);
             $result = $workflowprocess->processform();  // Add the workflow.
 
-            if ($result) { // Sucessfully imported workflow.
+            if ($result) {
+                // The workflow was successfully imported.
                 $cache = \cache::make('tool_trigger', 'eventsubscriptions');
                 $cache->purge();
 
                 $returnmsg->message = ['success' => get_string('workflowimported', 'tool_trigger')];
                 $returnmsg->errorcode = 'success';
-            } else { // Processing failure.
-                // Throw a proper error, here as this shouldn't fail.
+            } else {
+                // Report the unexpected processing failure.
                 throw new moodle_exception('errorimportworkflow', 'tool_trigger');
             }
         }

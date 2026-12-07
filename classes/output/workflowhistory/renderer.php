@@ -356,6 +356,7 @@ class renderer extends \plugin_renderer_base {
     /**
      * This function outputs the rerun all historic errors button.
      *
+     * @param int $workflowid Workflow ID.
      * @return void
      */
     private function rerun_all_historic_button($workflowid) {
@@ -370,6 +371,7 @@ class renderer extends \plugin_renderer_base {
     /**
      * This function outputs the rerun all current errors button.
      *
+     * @param int $workflowid Workflow ID.
      * @return void
      */
     private function rerun_all_current_button($workflowid) {

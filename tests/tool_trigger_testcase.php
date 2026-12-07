@@ -39,6 +39,7 @@ abstract class tool_trigger_testcase extends advanced_testcase {
      *
      * @param int $realtime Is realtime workflow?
      * @param array $steps A list of steps.
+     * @param int $debug Whether workflow debugging is enabled.
      * @return int $workflowid The id of the created workflow.
      */
     public function create_workflow($realtime = 0, $steps = [], $debug = 0) {
