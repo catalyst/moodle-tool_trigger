@@ -22,6 +22,7 @@
  * @copyright  2018 Catalyst IT
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_trigger\privacy;
 
 use core_privacy\local\metadata\collection;

@@ -47,7 +47,14 @@ class base_form extends \moodleform {
     /**
      * {@inheritDoc}
      * @see \moodleform::__construct()
-     * @param \tool_trigger\steps\base\base_step $step A step instance, to add
+     * @param string|\moodle_url|null $action Form submission URL, or null to use the current URL.
+     * @param mixed $customdata Additional data for the form definition.
+     * @param string $method Form submission method.
+     * @param string $target Target frame for form submission.
+     * @param string|array|null $attributes Extra form attributes.
+     * @param bool $editable Whether the form is editable.
+     * @param array|null $ajaxformdata Form data submitted via AJAX.
+     * @param base_step|false $step A step instance, to add
      * fields to this form.
      */
     public function __construct(
@@ -113,6 +120,7 @@ class base_form extends \moodleform {
      * @param string $eventname The eventname the workflow listens for
      * @param string $stepclass The class of the step being added or edited.
      * @param array $existingsteps The array of existing steps in workflow.
+     * @param int $steporder Position of the step being added or edited.
      * @return array $fields The returned fields available.
      */
     public function get_trigger_fields($eventname, $stepclass, $existingsteps, $steporder) {
@@ -243,6 +251,9 @@ class base_form extends \moodleform {
     /**
      * Custom validation that will be run if it exists in each step.
      *
+     * @param array $data Submitted form data.
+     * @param array $files Uploaded files keyed by form element name.
+     * @return array Validation errors keyed by form element name.
      * @author    Kevin Pham <kevinpham@catalyst-au.net>
      * @copyright Catalyst IT, 2022
      */

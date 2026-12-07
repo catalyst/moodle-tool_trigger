@@ -178,6 +178,9 @@ final class course_cat_lookup_step_test extends \advanced_testcase {
      * Test hardcoded category id.
      *
      * @dataProvider hardcoded_category_id_data_provider
+     * @param int|string|null $categoryid Category ID to look up.
+     * @param bool $status Expected execution status.
+     * @param bool $exception Whether an exception is expected.
      */
     public function test_execute_category_id($categoryid, $status, $exception): void {
         $step = new \tool_trigger\steps\lookups\course_cat_lookup_step(

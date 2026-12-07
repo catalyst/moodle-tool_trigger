@@ -82,10 +82,12 @@ class json_export {
             // For text based formats - we cannot test the output with behat if we force a file download.
             return;
         }
-        if (is_https()) { // HTTPS sites - watch out for IE! KB812935 and KB316431.
+        if (is_https()) {
+            // HTTPS sites - watch out for IE! KB812935 and KB316431.
             header('Cache-Control: max-age=10');
             header('Pragma: ');
-        } else { // Normal http - prevent caching at all cost.
+        } else {
+            // Normal HTTP - prevent caching at all cost.
             header('Cache-Control: private, must-revalidate, pre-check=0, post-check=0, max-age=0');
             header('Pragma: no-cache');
         }

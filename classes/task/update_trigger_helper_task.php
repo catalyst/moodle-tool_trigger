@@ -25,7 +25,6 @@
 
 namespace tool_trigger\task;
 
-
 /**
  * Helper task to offload upgrade processing
  *

@@ -84,6 +84,10 @@ class numcompare_filter_step extends base_filter_step {
     /**
      * {@inheritDoc}
      * @see \tool_trigger\steps\base\base_step::execute()
+     * @param \stdClass $step Workflow step record.
+     * @param \stdClass $trigger Workflow queue record.
+     * @param \core\event\base $event Event that triggered the workflow.
+     * @param array $stepresults Results from earlier steps.
      */
     public function execute($step, $trigger, $event, $stepresults) {
         $this->update_datafields($event, $stepresults);
@@ -171,7 +175,10 @@ class numcompare_filter_step extends base_filter_step {
 
     /**
      * {@inheritDoc}
-     * @see \tool_trigger\steps\base\base_step::add_extra_form_fields()
+     * @see \tool_trigger\steps\base\base_step::form_definition_extra()
+     * @param \moodleform $form The workflow step form.
+     * @param \MoodleQuickForm $mform The form element container.
+     * @param mixed $customdata Additional form data.
      */
     public function form_definition_extra($form, $mform, $customdata) {
         $fields = [];

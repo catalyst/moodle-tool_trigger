@@ -175,7 +175,10 @@ class email_action_step extends base_action_step {
 
     /**
      * {@inheritDoc}
-     * @see \tool_trigger\steps\base\base_step::add_extra_form_fields()
+     * @see \tool_trigger\steps\base\base_step::form_definition_extra()
+     * @param \moodleform $form The workflow step form.
+     * @param \MoodleQuickForm $mform The form element container.
+     * @param mixed $customdata Additional form data.
      */
     public function form_definition_extra($form, $mform, $customdata) {
 
@@ -213,6 +216,8 @@ class email_action_step extends base_action_step {
     /**
      * {@inheritDoc}
      * @see \tool_trigger\steps\base\base_step::add_privacy_metadata()
+     * @param \core_privacy\local\metadata\collection $collection Metadata collection to update.
+     * @param array $privacyfields Privacy fields available for export.
      */
     public static function add_privacy_metadata($collection, $privacyfields) {
         return $collection->add_external_location_link(

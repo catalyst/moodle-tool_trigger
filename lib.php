@@ -29,8 +29,7 @@ use tool_trigger\import_form;
  * Renders the top part of the "new workflow step" modal form. (The part with
  * the "Step type" and "Step" menus.
  *
- * @param array $args
- * @param context $args['context']
+ * @param array $args Fragment arguments containing the context for the capability check.
  * @return string
  */
 function tool_trigger_output_fragment_new_base_form($args) {
@@ -50,13 +49,9 @@ function tool_trigger_output_fragment_new_base_form($args) {
  * Renders the full form for a particular step class, for the "new workflow
  * step" modal form.
  *
- * @param array   $args
- * @param context $args['context']
- * @param string  $args['steptype'] The steptype to display in the form.
- * @param string  $args['stepclass'] The stepclass to display in the form.
- * @param string  $args['defaults'] Default values to populate the form with (JSON-encoded array)
- * @param string  $args['ajaxformdata'] Serialized form submission data, if the form
- * is being redisplayed after failed validation.
+ * @param array $args Fragment arguments containing the context, event, existing steps, step order,
+ *     step type and step class. The defaults are a JSON-encoded array, and ajaxformdata is
+ *     serialized form submission data for redisplay after failed validation.
  * @return string
  */
 function tool_trigger_output_fragment_new_step_form($args) {

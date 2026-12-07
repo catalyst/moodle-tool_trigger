@@ -148,8 +148,8 @@ class workflow_manager {
     /**
      * Returns an array with all workflow and step data.
      *
-     * @param $workflowid
-     * @param $runid
+     * @param int $workflowid Workflow ID.
+     * @param int $runid Workflow run ID.
      * @return array[]
      */
     public static function export_workflow_and_run_history($workflowid, $runid) {

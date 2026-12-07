@@ -84,10 +84,10 @@ class roles_unassign_action_step extends base_action_step {
     /**
      * Execute the step.
      *
-     * @param $step
-     * @param $trigger
-     * @param $event
-     * @param $stepresults - result of previousstep to include in processing this step.
+     * @param \stdClass $step Workflow step record.
+     * @param \stdClass $trigger Workflow queue record.
+     * @param \core\event\base $event Event that triggered the workflow.
+     * @param array $stepresults Results from earlier steps.
      * @return array if execution was succesful and the response from the execution.
      */
     public function execute($step, $trigger, $event, $stepresults) {

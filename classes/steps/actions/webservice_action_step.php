@@ -120,9 +120,10 @@ class webservice_action_step extends base_action_step {
     /**
      * Runs the configured step.
      *
-     * @param $trigger
-     * @param $event
-     * @param $stepresults - result of previousstep to include in processing this step.
+     * @param \stdClass $step Workflow step record.
+     * @param \stdClass $trigger Workflow queue record.
+     * @param \core\event\base $event Event that triggered the workflow.
+     * @param array $stepresults Results from earlier steps.
      * @return array if execution was succesful and the response from the execution.
      */
     public function execute($step, $trigger, $event, $stepresults) {
@@ -182,7 +183,10 @@ class webservice_action_step extends base_action_step {
 
     /**
      * {@inheritDoc}
-     * @see \tool_trigger\steps\base\base_step::add_extra_form_fields()
+     * @see \tool_trigger\steps\base\base_step::form_definition_extra()
+     * @param \moodleform $form The workflow step form.
+     * @param \MoodleQuickForm $mform The form element container.
+     * @param mixed $customdata Additional form data.
      */
     public function form_definition_extra($form, $mform, $customdata) {
         // URL.
@@ -208,6 +212,8 @@ class webservice_action_step extends base_action_step {
     /**
      * {@inheritDoc}
      * @see \tool_trigger\steps\base\base_step::add_privacy_metadata()
+     * @param \core_privacy\local\metadata\collection $collection Metadata collection to update.
+     * @param array $privacyfields Privacy fields available for export.
      */
     public static function add_privacy_metadata($collection, $privacyfields) {
         return $collection->add_external_location_link(
@@ -229,6 +235,8 @@ class webservice_action_step extends base_action_step {
     /**
      * {@inheritDoc}
      * @see \tool_trigger\steps\base\base_step::form_validation()
+     * @param array $data Submitted form data.
+     * @param array $files Uploaded files keyed by form element name.
      */
     public function form_validation($data, $files) {
         global $DB;
@@ -296,6 +304,7 @@ class webservice_action_step extends base_action_step {
     /**
      * {@inheritDoc}
      * @see \tool_trigger\steps\base\base_step::transform_form_data()
+     * @param array $data Submitted form data.
      */
     public function transform_form_data($data) {
         // Prettify the JSON data in params, if there is content there.

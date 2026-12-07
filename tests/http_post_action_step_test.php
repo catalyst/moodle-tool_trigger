@@ -69,6 +69,9 @@ final class http_post_action_step_test extends \advanced_testcase {
 
     /**
      * Build a mock HTTP handler returning the given response.
+     *
+     * @param \Psr\Http\Message\ResponseInterface $response Response returned by the mock handler.
+     * @return \GuzzleHttp\HandlerStack Mock handler stack.
      */
     private function make_mock_http_handler($response) {
 

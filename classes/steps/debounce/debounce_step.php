@@ -27,6 +27,7 @@
  */
 
 namespace tool_trigger\steps\debounce;
+
 use tool_trigger\steps\base\base_step;
 use xmldb_table;
 use xmldb_field;
@@ -78,6 +79,10 @@ class debounce_step extends base_step {
     /**
      * {@inheritDoc}
      * @see \tool_trigger\steps\base\base_step::execute()
+     * @param \stdClass $step Workflow step record.
+     * @param \stdClass $trigger Workflow queue record.
+     * @param \core\event\base $event Event that triggered the workflow.
+     * @param array $stepresults Results from earlier steps.
      */
     public function execute($step, $trigger, $event, $stepresults) {
         global $DB, $USER;
@@ -244,7 +249,9 @@ class debounce_step extends base_step {
 
     /**
      * {@inheritDoc}
-     * @see \tool_trigger\steps\base\base_step::get_step_name()
+     * @see \tool_trigger\steps\base\base_step::make_form()
+     * @param mixed $customdata Additional form data.
+     * @param mixed $ajaxformdata Form data submitted via AJAX.
      */
     public function make_form($customdata, $ajaxformdata) {
         return new debounce_form(null, $customdata, 'post', '', null, true, $ajaxformdata, $this);
@@ -261,6 +268,9 @@ class debounce_step extends base_step {
     /**
      * {@inheritDoc}
      * @see \tool_trigger\steps\base\base_step::form_definition_extra()
+     * @param \moodleform $form The workflow step form.
+     * @param \MoodleQuickForm $mform The form element container.
+     * @param mixed $customdata Additional form data.
      */
     public function form_definition_extra($form, $mform, $customdata) {
         return;

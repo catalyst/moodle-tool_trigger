@@ -157,7 +157,8 @@ class http_post_action_step extends base_action_step {
         // TODO: This may need some tweaking. If this is going to just be a normal POST
         // request, then the user has to provide us with something like
         // "val1={tag1}&val2={tag2}&val3=something", which is not great to type.
-        if ($this->jsonencode == 0) { // Optionally JSON encode parameters.
+        if ($this->jsonencode == 0) {
+            // Optionally JSON encode parameters.
             $params = $this->render_datafields($this->params, null, null, $urlencodecallback);
         } else {
             $formparams = $this->render_datafields($this->params, null, null, null);

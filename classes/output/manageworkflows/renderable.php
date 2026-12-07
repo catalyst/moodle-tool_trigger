@@ -191,7 +191,7 @@ class renderable extends \table_sql implements \renderable {
     /**
      * Generate content for active column.
      *
-     * @param \tool_trigger\workflow $workflow rule object
+     * @param \stdClass $row Workflow record.
      * @return string html used to display the manage column field.
      */
     public function col_active($row) {
