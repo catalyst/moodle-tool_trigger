@@ -23,6 +23,7 @@
  */
 
 namespace tool_trigger;
+
 /**
  * Process learnt events.
  *

@@ -27,6 +27,7 @@
  */
 
 namespace tool_trigger\steps\debounce;
+
 use tool_trigger\steps\base\base_step;
 use xmldb_table;
 use xmldb_field;
